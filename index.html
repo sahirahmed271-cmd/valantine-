@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine Trap 💘</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+  }
+
+  .container {
+    max-width: 400px;
+    padding: 20px;
+  }
+
+  img {
+    width: 150px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    margin-bottom: 25px;
+  }
+
+  .buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+  }
+
+  button {
+    padding: 12px 24px;
+    font-size: 16px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  #yesBtn {
+    background: #2ecc71;
+    color: white;
+  }
+
+  #noBtn {
+    background: #e74c3c;
+    color: white;
+  }
+
+  .hidden {
+    display: none;
+  }
+
+  /* 🎉 CONGRATS */
+  .congrats {
+    font-size: 32px;
+    animation: bounce 1s infinite alternate;
+  }
+
+  @keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-15px); }
+  }
+
+  #celebration {
+    animation: fadeIn 1s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* 🎊 CONFETTI */
+  .confetti {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear infinite;
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(110vh) rotate(360deg);
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <img id="bear" src="https://i.imgur.com/6XgY8wT.png" alt="bear">
+
+  <h1 id="question">Will you be my Valentine? 💖</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div id="celebration" class="hidden">
+    <h1 class="congrats">🎉 Congratulations! 🎉</h1>
+    <p>You are officially my Valentine 💕</p>
+  </div>
+</div>
+
+<script>
+  const yesMessages = [
+    "Whoa… that was fast 😳",
+    "No thinking? I like that confidence 😌",
+    "Wait—ARE YOU SURE?",
+    "Screenshot taken 📸 (just kidding… maybe)",
+    "This decision is permanent 😏",
+    "You just made someone very happy 🥹",
+    "Heart.exe has started 💓",
+    "This is your last chance to back out",
+    "Wow… brave choice 💘",
+    "Okay but you’re not allowed to say no later 😌",
+    "I knew it 😎",
+    "This was meant to be",
+    "You passed the vibe check ✅",
+    "Commitment level: unlocked 🔓",
+    "You clicked yes… interesting",
+    "Cupid is smiling right now 🏹",
+    "Too late, I’m already smiling",
+    "You didn’t even hesitate 😳💖",
+    "That was… kinda cute",
+    "Alright, Valentine mode activated 💞"
+  ];
+
+  const noMessages = [
+    "No",
+    "Are you sure?",
+    "Like… actually sure?",
+    "Maybe you misclicked 😅",
+    "That hurt a little 💔",
+    "Try again 😐",
+    "Don’t be like this 😭",
+    "I baked cookies for this… 🍪",
+    "I will give you Kinder Joy 🍫",
+    "Want 2 Kinder Joy? 😋",
+    "Take 5 Kinder Joy 😭",
+    "What about a date 🐼",
+    "Still no 💔",
+    "What about date with ghumi ghumi? 🎀",
+    "I'll take you on a trip 🏍️",
+    "Ok last chance 😔"
+  ];
+
+  let yesCount = 0;
+  let noCount = 0;
+  let yesScale = 1;
+
+  const yesBtn = document.getElementById("yesBtn");
+  const noBtn = document.getElementById("noBtn");
+  const question = document.getElementById("question");
+  const bear = document.getElementById("bear");
+  const celebration = document.getElementById("celebration");
+
+  yesBtn.addEventListener("click", () => {
+    if (yesCount < yesMessages.length - 1) {
+      question.textContent = yesMessages[yesCount];
+      yesCount++;
+      return;
+    }
+    finalYes();
+  });
+
+  noBtn.addEventListener("click", () => {
+    if (noCount < noMessages.length) {
+      question.textContent = noMessages[noCount];
+      noCount++;
+      yesScale += 0.15;
+      yesBtn.style.transform = `scale(${yesScale})`;
+      return;
+    }
+
+    question.textContent = "Fine 😌 You have no choice now";
+    yesBtn.textContent = "YES 💖";
+    noBtn.textContent = "YES 💖";
+    noBtn.style.background = "#2ecc71";
+  });
+
+  function finalYes() {
+    question.textContent = "YES ACCEPTED 💖";
+    bear.src = "https://i.imgur.com/QZ7xVxO.png";
+    yesBtn.style.display = "none";
+    noBtn.style.display = "none";
+    celebration.classList.remove("hidden");
+    launchConfetti();
+  }
+
+  function launchConfetti() {
+    for (let i = 0; i < 100; i++) {
+      const confetti = document.createElement("div");
+      confetti.className = "confetti";
+      confetti.style.left = Math.random() * 100 + "vw";
+      confetti.style.background =
+        ["#ff7675", "#74b9ff", "#55efc4", "#ffeaa7"][Math.floor(Math.random() * 4)];
+      confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+      document.body.appendChild(confetti);
+      setTimeout(() => confetti.remove(), 3000);
+    }
+  }
+</script>
+
+</body>
+</html>
